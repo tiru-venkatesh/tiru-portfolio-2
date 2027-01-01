@@ -1,0 +1,27 @@
+html{--hot:#ccfa39}
+.scene{height:185svh;background:#e1e1dc;color:#121310;position:relative}
+.shot{height:100svh;position:sticky;top:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#fff 0%,#e9e9e4 47%,#c8c9c2 100%);--z:0;--exit:0}
+.shot header{position:relative;z-index:6;width:91%;border:0;opacity:calc(1 - var(--exit));height:10%;min-height:60px}
+.shot .logo span{color:#6c7e22}.shot header .pill{background:#141510;color:#fff;border:0}.shot header a:hover{color:#758827}
+.camera{position:absolute;inset:0;transform-origin:54% 34%;transform:perspective(1050px) translateZ(calc(var(--z)*670px)) rotateZ(calc(var(--z)*-4deg));will-change:transform;transform-style:preserve-3d;pointer-events:none}
+.camera h1{position:absolute;left:50%;top:12%;margin:0;display:flex;justify-content:center;font:1000 min(38vw,57svh)/.79 Arial,sans-serif;letter-spacing:-.082em;transform:translateX(-52%) scaleX(1.05) translate3d(var(--bx,0px),var(--by,0px),-25px);color:#151614;white-space:nowrap}
+.camera h1 span{color:inherit}
+.camera canvas{inset:0;pointer-events:none}
+.portrait{position:absolute;display:block;left:50%;height:min(93svh,81vw);width:auto;bottom:-3%;transform:translate3d(calc(-50% + var(--dx,0px)),var(--dy,0px),0);filter:drop-shadow(0 14px 21px #0002);user-select:none}
+.front{transform:translateZ(10px)}.rear{transform:translateZ(-10px)}
+.shot:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0c0d0bf5,transparent 35%),radial-gradient(ellipse 52% 45% at 0% 91%,#0b0c09eb,transparent);pointer-events:none;z-index:2}
+.caption{position:absolute;bottom:5%;left:4.5%;right:4.5%;display:flex;justify-content:space-between;align-items:end;color:#fff;z-index:5;opacity:calc(1 - var(--exit));transform:translateY(calc(var(--exit)*60px))}
+.caption h2{font:bold clamp(34px,4vw,86px)/1 Arial;letter-spacing:-.065em;margin:14px 0}.caption p{font-size:clamp(16px,1.26vw,22px);max-width:36ch;color:#fafaf7;margin:0 0 22px;text-shadow:0 1px 7px #0008}.caption .hot{display:inline-block;padding:14px 24px}.caption small{font-weight:bold;text-shadow:0 1px 7px #0006}.control{text-align:right;font:13px monospace;text-transform:uppercase}.control button{width:42px;height:42px;padding:0;border-color:#fffa;margin:18px 0 0 9px;font:20px Arial}
+.wipe{position:absolute;inset:-1px;background:#eeeae1;clip-path:circle(calc(var(--iris,0)*90%) at 54% 34%);z-index:7;pointer-events:none}
+.shot.gone .caption,.shot.gone header{visibility:hidden}
+.orange{color:#121411}.paper a{color:#525e0b}.paper small{color:#576117}.paper h2 a:hover{color:#131411}
+@media(max-aspect-ratio:1/1){.camera h1{top:15%;font-size:40vw;transform:translateX(-52%) scale(.99,1.4) translateZ(-25px);transform-origin:top center}.portrait{height:78svh;bottom:-1%}.caption{bottom:4%}.caption p{display:none}.caption h2{font-size:clamp(26px,6.7vw,54px);margin:12px 0 19px}.caption small{font-size:11px}.control{font-size:11px}.control button{width:36px;height:36px}.shot:after{background:linear-gradient(0deg,#060706fa,transparent 37%)}.caption .hot{padding:12px 18px}}
+@media(max-width:480px){.portrait{height:76svh;bottom:0}.control>div:first-child{display:none}.camera h1{top:12%;font-size:40vw}.shot header{height:9%}}
+@media(max-height:570px) and (orientation:landscape){.caption p{display:none}.caption h2{font-size:28px}.caption small{color:white}.camera h1{top:19%}}
+@media(prefers-reduced-motion:reduce){.scene{height:100svh}.shot{position:relative}}
+@media(prefers-reduced-motion:no-preference){
+#focus{position:relative;margin-top:-100svh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;clip-path:circle(calc(var(--reveal,0)*95%) at 54% 34%)}
+#focus:focus-within{clip-path:none}
+#focus h2{opacity:1;transform:none}
+}
+.camera h1{letter-spacing:-.059em}

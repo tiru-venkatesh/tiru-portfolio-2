@@ -1,0 +1,20 @@
+.copy{animation:none!important;transform-origin:left center}h1 strong{font-weight:inherit;display:block;overflow:hidden;padding:.08em .05em;margin:-.08em -.05em}h1 b{display:inline-block;font-weight:inherit}h1 strong:last-child b:last-child{color:var(--hot)}.art{mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 102%)}.rail button{font-size:18px}.stage{width:100%}#work.pin{height:388vh;padding:0}.pin .stage{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:3vh 0}.pin .stage:before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--hot) var(--track),#333 var(--track))}#work{padding:45px 0}.stage h2{font-size:min(5vw,8vh);margin:15px 0 24px}.stage .choices{margin-bottom:22px}.stage article{min-height:0}.stage .visual{max-height:51vh;width:100%}.studio,.orange{overflow:hidden}.history{position:relative}.history:after{content:'';position:absolute;left:0;top:0;background:var(--hot);height:var(--lineProgress,0%);width:2px}.burger{width:52%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;transform:rotate(-10deg)}.burger div{border:3px solid #351507;border-radius:4vw;margin-top:-2px;box-shadow:inset 0 -6px #38160033}.burger .crown{height:27%;border-radius:60% 60% 14% 14%/95% 95% 12% 12%;background:radial-gradient(ellipse 4px 2px,#fff1a1 80%,transparent 90%) 0 0/31px 25px,#eb8432}.salad{background:#70af32;height:8%;scale:1.05 1}.tomato{background:#f3411a;height:9%}.cheese{background:#ffeb48;height:6%;rotate:3deg}.patty{background:#753313;height:17%;scale:1.06 1}.base{height:13%;background:#e99643}.stack strong{bottom:4%;font-size:min(4vw,7vh);color:#fff;text-shadow:3px 3px #2c0e06;transform:rotate(-9deg)}.velocity strong{z-index:2}.wheel{width:60%;aspect-ratio:1;border:6px double #ffc8a655;border-radius:50%;background:repeating-conic-gradient(#ffcdc099 0deg 1deg,transparent 1deg 5deg);mask-image:radial-gradient(transparent 61%,black 62%)}.opai strong,.archive strong{z-index:1}
+@media(max-width:850px){.stage h2{font-size:12vw}.stack strong{font-size:9vw}.rail button{width:33px;height:33px}.rail .row{gap:5px}.hero+.rail{font-size:11px}.stage .visual{max-height:none}}
+@media(prefers-reduced-motion:no-preference){
+h1 b{animation:rise .95s cubic-bezier(.17,.85,.23,1) var(--delay) backwards}
+.copy>small,.copy>p,.copy>.row{animation:lift .85s .5s backwards}.copy>small{animation-delay:.08s}.copy>.row{animation-delay:.7s}
+.paper h2{background:linear-gradient(107deg,#171513 var(--read),#a79f91 calc(var(--read) + 10%));background-clip:text;color:transparent}
+.paper h2 a{transition:color .3s}.paper h2 a:hover{color:#191717}
+.opai b,.archive b{animation:orbit 8s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.15s)}
+.burger div{animation:drop .84s cubic-bezier(.19,.86,.32,1.18) calc((5 - var(--i))*.085s) backwards}
+.velocity b{animation:race .87s linear infinite;animation-delay:calc(var(--n)*-.137s);width:66%}
+.wheel{animation:roll 4s linear infinite}.velocity strong{animation:rush .85s cubic-bezier(.1,.9,.2,1) both}
+.notepad:has(button:focus) .answer{animation:lift .55s}
+@keyframes rise{from{transform:translateY(130%) rotate(13deg);filter:blur(8px)}}
+@keyframes lift{from{opacity:0;translate:0 24px;filter:blur(5px)}}
+@keyframes orbit{to{transform:rotate(calc(var(--n)*6deg + 155deg)) scale(.77,1.24)}}
+@keyframes drop{from{translate:0 -250%;opacity:0;rotate:18deg}to{translate:0 0;opacity:1}}
+@keyframes race{from{translate:120% -120%}to{translate:-120% 120%}}
+@keyframes roll{to{rotate:360deg}}
+@keyframes rush{from{translate:100% 0;filter:blur(15px)}}
+}
