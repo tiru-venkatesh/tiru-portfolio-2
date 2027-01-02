@@ -1,5 +1,5 @@
 (()=>{
- const palettes=[['Glacier',218],['Orchid',284],['Sunset',12]],models=['Nova','Twisted torus','Bloom'];
+ const palettes=[['Vermilion',9],['Orchid',284],['Cobalt',227]],models=['Nova','Twisted torus','Bloom'];
  const palette=document.querySelector('#palette'),model=document.querySelector('#model'),root=document.documentElement;
  let choice=0;
  const label=document.createElement('span');label.className='choiceName';label.setAttribute('role','status');palette.parentElement.prepend(label);
@@ -12,7 +12,7 @@
  }
  palette.onclick=()=>{choice=(choice+1)%3;refresh()};
  model.onclick=()=>{shape=(shape+1)%3;refresh()};
- label.textContent='Glacier / Nova';
+ label.textContent='Vermilion / Nova';
  const board=document.querySelector('#work article');
  let panel,active=false,stamp=0;
  const observer=new IntersectionObserver(([e])=>active=e.isIntersecting);

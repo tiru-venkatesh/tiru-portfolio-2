@@ -2,7 +2,7 @@
  const tunnel=document.querySelector('.tunnel'),tour=document.querySelector('#tour'),end=document.querySelector('footer'),finale=document.createElement('div');
  finale.className='finale';
  finale.append(...[...end.children].slice(0,-1));end.prepend(finale);
- finale.insertAdjacentHTML('afterbegin','<div class="finalOrbit"></div><img class="finalPortrait" src="tiru.png" alt="">');
+ finale.insertAdjacentHTML('afterbegin','<div class="finalOrbit"></div><img class="finalPortrait" src="waves.png" alt="">');
  const rings=Array.from({length:28},()=>tunnel.appendChild(document.createElement('i')));
  const stop=document.createElement('button');stop.id='stop';stop.hidden=true;stop.textContent='Stop tour ×';document.body.append(stop);
  const car=`<div class="road"></div><svg class="ride" viewBox="0 0 520 220" aria-hidden="true"><defs><linearGradient id="bodyPaint" x2="0" y2="1"><stop stop-color="#eafaff"/><stop offset=".16" stop-color="#5093ff"/><stop offset=".55" stop-color="#203d99"/><stop offset="1" stop-color="#090f25"/></linearGradient><linearGradient id="wind" x2=".2" y2="1"><stop stop-color="#495e8e"/><stop offset=".5" stop-color="#170c14"/><stop offset="1" stop-color="#04030b"/></linearGradient></defs>

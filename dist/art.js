@@ -6,7 +6,7 @@ const layers=[...shot.querySelectorAll('canvas')].map(c=>c.getContext('2d'));
 let w,h,px=0,py=0,tx=0,ty=0,running=!reduce.matches,startTime=performance.now(),lastTime=0,clockTime=0,z=0,onScreen=true;
 function resizeShot(){
  w=shot.clientWidth;h=shot.clientHeight;
- let lensX=w*.5+photo.offsetWidth*.072,lensY=photo.offsetTop+photo.offsetHeight*.235;
+ let lensX=photo.offsetLeft,lensY=photo.offsetTop+photo.offsetHeight*.36;
  shot.style.setProperty('--lensX',lensX+'px');shot.style.setProperty('--lensY',lensY+'px');
  let ratio=Math.min(devicePixelRatio,1.65);
  for(const ctx of layers){ctx.canvas.width=w*ratio;ctx.canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0)}
@@ -18,13 +18,13 @@ shot.onpointermove=e=>{tx=e.clientX/w-.5;ty=e.clientY/h-.5};shot.onpointerleave=
 function intro(){
  startTime=performance.now();
  shot.querySelectorAll('h1 span').forEach((b,i)=>b.animate([{opacity:0,translate:'0 45%',rotate:'9deg'},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:950,delay:i*92,easing:'cubic-bezier(.16,.85,.23,1)',fill:'backwards'}));
- photo.animate([{opacity:0,scale:1.48,filter:'blur(14px)'},{opacity:1,scale:1,filter:'blur(0)'}],{duration:1260,easing:'cubic-bezier(.18,.78,.19,1)',fill:'backwards'});
+ photo.animate([{opacity:0,scale:1.48,filter:'blur(14px)'},{opacity:1,scale:1,filter:'none'}],{duration:1260,easing:'cubic-bezier(.18,.78,.19,1)',fill:'backwards'});
  shot.querySelector('.caption').animate([{opacity:0,translate:'0 38px'},{opacity:1,translate:'0 0'}],{duration:660,delay:630,easing:'ease-out',fill:'backwards'})
 }
 function labelMotion(){play.textContent=running?'Ⅱ':'▷';play.setAttribute('aria-label',running?'Pause motion':'Play motion')}
-play.onclick=()=>{running=!running;if(!running)drawOrbit(clockTime*.001,1);labelMotion()};document.querySelector('#again').onclick=()=>{running=true;labelMotion();intro()};
+play.onclick=()=>{running=!running;if(!running){shot.getAnimations({subtree:true}).forEach(a=>a.cancel());drawOrbit(clockTime*.001,1)}labelMotion()};document.querySelector('#again').onclick=()=>{running=true;labelMotion();intro()};
 if(running)intro();labelMotion();
-let shape=0,tint=218,meshCache=[];
+let shape=0,tint=9,meshCache=[];
 const {sin,cos,PI,hypot}=Math;
 function mesh(kind){
  if(meshCache[kind])return meshCache[kind];
@@ -78,10 +78,10 @@ function drawOrbit(t,portion){
  if(t-prevDraw<.032&&portion===1&&running)return;prevDraw=t;
  for(const ctx of layers)ctx.clearRect(0,0,w,h);
  if(!w||!h)return;
- const r=Math.min(w*.115,h*.154)*(.3+.7*portion),phone=w<h;
+ const r=Math.min(w*.048,h*.071)*(.3+.7*portion),phone=w<=760||w<h*.91;
  layers[1].globalAlpha=portion;
- chrome(layers[1],shape,w*(phone?.82:.828)+px*r*.35,h*(phone?.63:.617)+sin(t)*r*.12,r,t,tint);
- chrome(layers[1],(shape+1)%3,w*(phone?.13:.133)-px*r*.23,h*(phone?.397:.50)+cos(t)*r*.11,r*.61,-t+2,tint+12);
+ chrome(layers[1],shape,w*(phone?.855:.772)+px*r*.35,h*(phone?.42:.525)+sin(t)*r*.12,r,t,tint);
+ chrome(layers[1],(shape+1)%3,w*(phone?.134:.23)-px*r*.23,h*(phone?.35:.50)+cos(t)*r*.11,r*.61,-t+2,tint+12);
  layers[1].globalAlpha=1
 }
 function sceneScroll(){

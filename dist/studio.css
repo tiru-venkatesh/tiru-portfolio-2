@@ -17,3 +17,11 @@ html{--h:218;--hot:hsl(var(--h) 100% 79%);--ink:hsl(var(--h) 63% 13%);--snow:hsl
 @media(max-width:850px){.control .choiceName,.control .zone{display:none}.control{display:flex;flex-direction:column;gap:8px}.control button{margin:0 0 0 5px;width:34px;height:34px}.caption{align-items:end}.opai strong,.archive strong{font-size:10vw}.shot:after{background:linear-gradient(0deg,#03081bf5,transparent 40%)}}
 @media(max-width:350px){.caption .hot,#tour{font-size:12px;padding:11px 7px}.control button{width:30px;height:30px}}
 .control>div.switches{display:flex}.control>div.zone{grid-column:1/-1}@media(max-width:850px){.control>div.zone{display:none}}
+/* Frame the landscape photograph around the seated subject. */
+.shot .portrait{width:min(41vw,64svh);height:76svh;bottom:-2svh;object-fit:cover;object-position:50% 50%;border-radius:50% 50% 0 0 / 38% 38% 0 0;filter:none;box-shadow:0 0 0 6px var(--snow),0 20px 70px #06183c40;transform-origin:50% 36%}
+.camera h1{top:10.8%;font-size:min(39vw,55svh)}
+.finale .finalPortrait{width:43%;height:83%;object-fit:cover;object-position:center;right:3%;border-radius:50% 50% 0 0 / 43% 43% 0 0;filter:none}
+@media(max-aspect-ratio:1/1){.shot .portrait{height:72svh;width:min(86vw,60svh);bottom:-1svh}.camera h1{top:12%;font-size:40vw}}
+@media(max-width:850px){.finale .finalPortrait{right:50%;width:min(88%,370px);height:58%}.shot:after{background:linear-gradient(0deg,#03081b 0%,#03081ba8 14%,transparent 40%)}}
+@media(max-width:520px){.shot .portrait{width:86vw;height:min(76svh,165vw);bottom:auto;top:26svh;border-radius:50% 50% 0 0 / 27% 27% 0 0}.camera h1{top:10%;font-size:40vw}}
+@media(max-height:550px) and (orientation:landscape){.camera h1{top:16%}.shot .portrait{width:38vw;height:74svh}}

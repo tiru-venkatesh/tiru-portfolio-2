@@ -1,0 +1,38 @@
+html{--h:39;--hot:hsl(var(--h) 96% 69%);--ink:#0a221e;--snow:#fff5dc;background:#081b19}
+.scene,.shot{color:var(--snow);background:radial-gradient(ellipse at 78% 44%,#254f3d,transparent 59%),linear-gradient(120deg,#0c2822,#071916)}
+.shot:after{background:none}
+.shot header{width:88%;border-bottom:1px solid #fff3;height:11%}
+.shot .logo span,.shot header a:hover,.caption small,#tour span,.caption h1 i{color:var(--hot)}
+.shot header .pill{background:transparent;border:1px solid #fffa}
+.shot header .pill:hover,.caption .hot{background:var(--hot);color:#10221a}
+.caption .hot:hover{background:var(--snow)}
+.camera{transform-origin:74% 43%}
+.shot .camera .portrait{left:74%;top:50%;bottom:auto;width:min(36vw,56svh);height:auto;border-radius:48% 48% 3px 3px/38% 38% 3px 3px;transform:translate3d(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)),0);box-shadow:0 0 0 9px #112f25,0 0 0 10px #f5ca7680,0 18px 60px #0005}
+.shot .caption{inset:12% 6% 3%;align-items:center;pointer-events:none}
+.caption :is(a,button){pointer-events:auto}
+.caption>div:first-child{margin-top:-6svh}
+.caption h1{font:normal min(10.5vw,16svh)/.89 Georgia,'Times New Roman',serif;letter-spacing:-.075em;margin:3svh 0 3.5svh -.04em}
+.caption h1 span{display:block;color:var(--snow)}
+.caption h1 span:first-child{font-style:italic}
+.caption small,.down{font:600 12px monospace;text-transform:uppercase;letter-spacing:.14em;text-shadow:none}
+.caption small:before{content:'✳';margin-right:10px;font-size:18px}
+.caption p{display:block;text-shadow:none;color:#d2e0d7;max-width:min(39ch,42vw);line-height:1.48;margin-bottom:4svh}
+.control,.down{position:absolute;bottom:0;right:0}
+.control{display:flex;align-items:center;gap:10px}
+.control>div.zone{order:-1;margin-right:12px}
+.control button{background:transparent;width:37px;height:37px}
+.down{left:0;right:auto;bottom:12px;font-size:10px}
+@media(max-width:1000px){.control .zone,.choiceName{display:none}.control{flex-direction:row}}
+@media(max-width:760px),(max-aspect-ratio:91/100){
+.shot header{height:8%;min-height:44px}.shot nav{display:none}
+.camera{transform-origin:50% 32%}
+.shot .camera .portrait{left:50%;top:30%;width:min(61vw,29svh)}
+.shot .caption{inset:51% 3% 1.5%;align-items:flex-start;text-align:center;justify-content:center}
+.caption>div:first-child{margin:0}
+.caption h1{font-size:min(15vw,8.6svh);margin:1.4svh 0 2svh}
+.caption small{font-size:10px}.caption p,.down,.control>div.zone,.choiceName{display:none}
+.control{right:auto;flex-direction:row}
+.caption .hot,#tour{font-size:14px;padding:12px 16px}
+}
+@media(max-height:600px){.caption p{display:none}.control button{height:29px;width:29px}.caption .hot,#tour{padding:9px 12px}.control .zone,.down{display:none}}
+.caption h1 b{font-weight:400;color:var(--hot);margin-left:.035em}.caption small:before{content:"";margin-right:0}

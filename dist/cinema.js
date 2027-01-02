@@ -11,7 +11,7 @@ function decorate(){
 function show(i){
  if(i===index)return;
  index=i;selectProject(i);decorate();
- if(!reduce.matches)artBoard.animate([{opacity:.35,transform:'perspective(900px) rotateX(-8deg) translateY(24px)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.18,.79,.23,1)'})
+ if(running&&!reduce.matches)artBoard.animate([{opacity:.35,transform:'perspective(900px) rotateX(-8deg) translateY(24px)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.18,.79,.23,1)'})
 }
 const pinned=()=>!reduce.matches&&innerWidth>850&&innerHeight>700&&stage.offsetHeight<=innerHeight+1;
 function fit(){work.classList.remove('pin');if(pinned()){work.classList.add("pin");if(stage.offsetHeight>innerHeight+1)work.classList.remove("pin")}}

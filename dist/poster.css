@@ -1,0 +1,54 @@
+html{--h:9;--hot:hsl(var(--h) 95% 70%);--ink:#1c1a17;--snow:#fff6e7;background:#181713}
+.shot,.scene{--red:hsl(var(--h) 86% 52%);color:var(--ink);background:#f7f1e5}
+.shot:after{background:none}
+.shot header{height:10%;width:92%;border-bottom:1px solid #20191444}
+.shot .logo span,.shot header a:hover,.caption h2 span{color:var(--red)}
+.shot header .pill:hover,.shot .hot:hover{background:var(--red);color:white}
+.shot .camera h1{inset:12% 3.5% auto;margin:0;height:42%;color:var(--red);transform:translate3d(var(--bx,0px),var(--by,0px),-25px)}
+.camera h1 span,.camera h1 svg{width:100%;height:100%;display:block;overflow:visible}
+.shot .camera .portrait{left:50%;bottom:-9%;top:auto;width:min(45vw,70svh);height:auto;filter:none;border-radius:0;box-shadow:none;clip-path:none;transform:translate3d(calc(-50% + var(--dx,0px)),var(--dy,0px),0)}
+.shot .caption{inset:0 4%;color:#1c1a17;pointer-events:none}
+.caption :is(a,button){pointer-events:auto}
+.bio,.story{position:absolute;top:61%;width:23vw}
+.story{right:0;width:20vw}
+.caption small,.down{font:600 clamp(10px,.9vw,16px) monospace;letter-spacing:.1em;color:inherit;text-shadow:none;text-transform:uppercase}
+.caption small:before{background:var(--red);width:10px;height:10px;border-radius:50%}
+.caption h2{font:bold min(3.85vw,5.6svh)/.98 Arial;letter-spacing:-.07em;margin:2svh 0 3svh}
+.shot .hot{color:white;background:#1c1a17;border:none;font-size:15px;padding:15px 22px}
+.caption p{display:block;color:inherit;text-shadow:none;line-height:1.45;font-size:clamp(15px,1.4vw,25px);letter-spacing:-.025em;margin-bottom:2svh}
+.shot #tour{color:inherit;padding:0;font-weight:600}
+.shot #tour span{display:inline-grid;place-items:center;color:white;background:var(--red);border-radius:50%;width:37px;height:37px}
+.control,.down{position:absolute;bottom:3%;right:0}
+.down{left:0;right:auto;bottom:4%}
+.control{display:flex;align-items:center;gap:2px;flex-direction:row}
+.control button{background:none;border-color:#20191466;width:35px;height:35px;color:inherit}
+.control .choiceName{display:none}
+.control .zone{position:absolute;right:0;bottom:46px;white-space:nowrap;font-size:11px}
+@media(max-height:730px){.control .zone{display:none}.story,.bio{top:58%}.shot .hot{padding:11px 17px}}
+@media(max-width:760px),(max-aspect-ratio:91/100){
+.shot header{height:9%;min-height:45px}.shot nav,.down,.control .zone,.story p{display:none}
+.shot .camera h1{top:11%;height:min(36vw,24svh)}
+.shot .camera .portrait{bottom:27%;width:min(91vw,46svh)}
+.shot .caption{inset:70% 0 0;background:#f7f1e5;border-top:1px solid #20191455;display:block;text-align:center}
+.bio,.story{position:static;width:auto}
+.caption small{justify-content:center;margin-top:2.5svh}
+.caption h2{font-size:min(8vw,4.6svh);margin:1.4svh auto 2svh}.caption h2 br{display:none}.caption h2 br+span{margin-left:0}
+.shot .hot,.shot #tour{position:absolute;top:43%;font-size:13px;padding:0 14px;height:40px;display:flex;align-items:center}
+.shot .hot{right:51%}.shot #tour{left:51%}
+.control{left:0;justify-content:center;bottom:5%}
+.control button{width:31px;height:31px}
+}
+@media(max-height:560px) and (orientation:landscape){.caption p,.down{display:none}.shot .camera h1{height:37%;top:16%}.control button{width:26px;height:26px}.shot .hot{font-size:12px}}
+@media(max-width:760px) and (max-height:500px){.shot .caption{top:62%}.shot .camera .portrait{bottom:32%}.shot .hot,.shot #tour{height:30px;top:42%}.control button{height:24px;width:24px}}
+.finale .finalPortrait{object-fit:contain;object-position:center bottom;border-radius:0}
+.readout{position:fixed;top:0;inset-inline:0;height:3px;pointer-events:none;z-index:500;background:hsl(var(--h) 89% 55%);transform-origin:left;transform:scaleX(0)}
+@media(prefers-reduced-motion:no-preference){
+.shot nav a,main summary{position:relative}
+.shot nav a:after,main summary:after{content:"";position:absolute;inset:auto 0 -5px;height:2px;background:hsl(var(--h) 86% 55%);transform:scaleX(0);transform-origin:right;transition:transform .36s}
+.shot nav a:hover:after,main summary:hover:after,details[open] summary:after{transform:scaleX(1);transform-origin:left}
+.shot .hot,header .pill,#tour,.finale a{transition:translate .25s ease-out,background .25s,color .25s}
+.sheets article{transition:transform .65s,opacity .65s,translate .28s,box-shadow .28s}
+.sheets article:hover{translate:0 -9px;box-shadow:0 16px 30px #0003}
+html.paused *{animation-play-state:paused!important}
+}
+@media(max-width:760px) and (orientation:portrait){.shot .camera .portrait{bottom:26%;width:min(96vw,46svh)}.shot .hot,.shot #tour{white-space:nowrap;top:46%}}
