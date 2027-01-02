@@ -1,0 +1,40 @@
+.currents svg{position:absolute;inset:0}
+.currents svg+svg{opacity:.78}
+@media(prefers-reduced-motion:no-preference){
+ .currents svg+svg{animation:counterflow 11s ease-in-out infinite alternate}
+ @keyframes counterflow{from{transform:translate3d(3%,5%,0) rotate(3deg)}to{transform:translate3d(-3%,-6%,0) rotate(-5deg)}}
+ .shot.resting .currents svg{animation-play-state:paused}
+ .shot .down{display:flex;align-items:center;gap:12px}
+ .shot .down:before{content:'';height:24px;width:1px;background:var(--red);transform-origin:top;animation:drift 2.2s ease-in-out infinite}
+ .shot.resting .down:before{animation-play-state:paused}
+ @keyframes drift{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+ .shot .hot,#tour span,.jump a,.stackline a,.finale a,.switch button{transition:transform .23s ease-out,color .22s,background-color .22s}
+ @media(hover:hover){
+ .shot .hot:hover,.jump a:hover,.stackline a:hover,.finale a:hover,.switch button:hover{transform:translateY(-3px)}
+ #tour:hover span{transform:translateX(4px) scale(1.08)}
+ }
+ .history>div:before{transition:transform .22s}
+ .history>div:hover:before{transform:scale(1.45)}
+ main details[open] summary:after{animation:turn .3s ease-out}
+ @keyframes turn{from{transform:rotate(-90deg)}to{transform:none}}
+ @supports (animation-timeline:view()) and (animation-range:entry 0% cover 25%){
+  html:not(.paused) :is(.columns:not(#experiment)>div,.sheets article,#about dt,#about dd,.history>div,.mix label,.jump a,.stackline>*){
+   animation:print-in linear both;animation-timeline:view();animation-range:cover var(--delay,0%) cover calc(19% + var(--delay,0%))
+  }
+  @keyframes print-in{from{translate:0 22px;opacity:.69}to{translate:0 0;opacity:1}}
+  html:not(.paused) .sheets article:first-child{rotate:-1.2deg}
+  html:not(.paused) .sheets article:last-child{rotate:1.2deg}
+  .history{view-timeline-name:--milestones}
+  html:not(.paused) .history:after{height:100%;transform-origin:top;animation:runline linear both;animation-timeline:--milestones;animation-range:cover 14% cover 82%}
+  @keyframes runline{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .finale{view-timeline-name:--outro}
+  html:not(.paused) .finale .finalOrbit{animation:orbit-in linear both;animation-timeline:--outro;animation-range:cover 0% cover 50%}
+  @keyframes orbit-in{from{transform:scale(.82);opacity:.5}to{transform:none;opacity:1}}
+  html:not(.paused) .finale h2{animation:close-in linear both;animation-timeline:--outro;animation-range:cover 0% cover 41%}
+  @keyframes close-in{from{translate:-4% 0}to{translate:0 0}}
+  html:not(.paused) .shot .camera .portrait{animation:portrait-exit linear both;animation-timeline:view();animation-range:exit 0% exit 80%}
+  @keyframes portrait-exit{from{scale:1}to{scale:1.06}}
+ }
+}
+@media(max-width:760px),(max-aspect-ratio:91/100),(max-height:600px){.shot .down{display:none}}
+@media(max-width:850px){.sheets article{rotate:none!important}}

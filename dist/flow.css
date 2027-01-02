@@ -1,0 +1,38 @@
+.shot{background:radial-gradient(ellipse 41% 62% at 50% 90%,hsl(var(--h) 94% 77% / .57),transparent),#f7f1e5}
+.currents{position:absolute;inset:0;pointer-events:none;color:var(--red)}
+.currents{top:38%;bottom:0;left:-7%;right:-7%;opacity:.47;mask-image:linear-gradient(90deg,transparent 3%,#0002 21%,black 36% 64%,#0002 80%,transparent 97%)}
+.currents svg{width:100%;height:100%;overflow:visible}
+main h2 .syllable{display:inline-block;color:inherit;max-width:100%;overflow-wrap:anywhere}
+main h2 .syllable>span{color:var(--hot)}
+@media(max-width:760px),(max-aspect-ratio:91/100){
+ .currents{top:25%;bottom:27%;opacity:.44;mask-image:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .currents svg{animation:tide 9s ease-in-out infinite alternate}
+ .shot .bio small:before{animation:ping 2.8s ease-in-out infinite}
+ .shot.resting :is(.currents) svg,.shot.resting .bio small:before{animation-play-state:paused}
+ @keyframes ping{50%{transform:scale(.72);opacity:.48}}
+ @keyframes tide{from{transform:translate3d(-4%,-5%,0) rotate(-3deg)}to{transform:translate3d(4%,6%,0) rotate(4deg)}}
+ @supports (animation-timeline:view()) and (animation-range:entry 0% cover 25%){
+  html:not(.paused) main h2{view-timeline-name:--heading}
+  html:not(.paused) main .syllable{
+   animation:typeset linear both;
+   animation-timeline:--heading;
+   animation-range:cover var(--beat) cover calc(22% + var(--beat))
+  }
+  @keyframes typeset{from{opacity:.64;transform:translateY(.33em) rotate(1.6deg)}to{opacity:1;transform:translateY(0)}}
+  html:not(.paused) main small:before{transform-origin:left;animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+  @keyframes draw{from{transform:scaleX(.18)}to{transform:scaleX(1)}}
+  html:not(.paused) #focus h2{view-timeline-name:--statement}
+  #focus h2 a{--cue:0%;background:linear-gradient(transparent 76%,hsl(var(--h) 100% 78% / .55) 76%) no-repeat}
+  #focus h2 a:nth-of-type(2){--cue:16%}
+  #focus h2 a:nth-of-type(3){--cue:32%}
+  html:not(.paused) #focus h2 a{animation:mark linear both;animation-timeline:--statement;animation-range:cover var(--cue) cover calc(20% + var(--cue))}
+  @keyframes mark{from{background-size:0% 100%}to{background-size:100% 100%}}
+  html:not(.paused) #studio h2{animation:slide linear both;animation-timeline:view();animation-range:cover 0% cover 48%}
+  @keyframes slide{from{transform:translateX(10%)}to{transform:translateX(0)}}
+  html:not(.paused) .shot .camera h1{animation:headline linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  @keyframes headline{to{scale:1.12;opacity:.55}}
+ }
+}
+html,body{overflow-x:clip}

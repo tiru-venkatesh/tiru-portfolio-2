@@ -1,0 +1,77 @@
+@font-face{font-family:DM;src:url(fonts/400Regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/700Bold.woff) format('woff');font-weight:700;font-display:swap}
+:is(main,#hub,#brief,#dock){--type:DM,Arial,sans-serif;font-family:var(--type);font-synthesis:none}
+:is(main,#hub,#brief,#dock) :is(h2,h3,p,b,strong,summary,small,button,em,a,blockquote,dt,dd,textarea,input,span,label,output,.answer,.rail,.stackline){font-family:var(--type)!important}
+main :is(section,footer){scroll-margin-top:8px}
+main>section:not(#focus),main #work{padding-block:clamp(64px,7.2vw,126px)}
+:is(main,#hub,#brief) :is(h2,h3,summary){text-wrap:balance;word-break:normal}
+main section h2,main #work .stage h2,main #karna h2,main #motion h2,main #about h2,main #path h2,main #notes h2,main #code h2,main #questions h2,main #platform h2{
+ font-size:clamp(42px,5.9vw,104px);font-weight:700;letter-spacing:-.064em;line-height:1.04;margin:20px 0 clamp(32px,3.2vw,58px);max-width:100%;text-transform:none}
+main h2 .syllable{overflow-wrap:normal}
+main #motion h2{margin-bottom:22px}
+main #studio h2{font-size:clamp(48px,11vw,177px);letter-spacing:-.075em;line-height:1.1;margin:18px 0 30px}
+main #contact h2{font-size:clamp(48px,7.5vw,138px);letter-spacing:-.07em;line-height:1.08;margin:20px 0 28px;font-weight:700;max-width:10ch}
+main :is(.columns,.duo,.history,.sheets,.notepad,.opstep,section) h3,main #questions summary,main #about h3,main #notes article h3{
+ font-size:clamp(24px,2.25vw,40px);font-weight:700;letter-spacing:-.042em;line-height:1.15;max-width:26ch;margin:14px 0 16px}
+main #questions summary{max-width:none;margin:0;padding:26px 0}
+main #description h3,main #code summary{font-size:clamp(32px,3.6vw,64px);line-height:1.08;letter-spacing:-.055em;font-weight:700}
+main #description h3{margin:13px 0 20px}
+main #about .split p,main #contact p,main section p,main #work #description p,main #notes article p,main #karna .notepad p,main .journal p,main .history p,main #studio p,main #questions p,main #activity #feed p,main section .answer,main section dd,#pane p,#brief p{
+ font-size:clamp(17px,1.24vw,21px);line-height:1.58;letter-spacing:-.012em;font-weight:400;max-width:58ch;margin:0 0 16px;text-wrap:pretty}
+main #contact p,main #karna>div:first-child p,main #about .split p:first-child,main #studio p{font-size:clamp(19px,1.55vw,27px);line-height:1.45;letter-spacing:-.02em;max-width:36ch}
+main #contact p{max-width:32ch}
+main #platform .sample p,main .ticket blockquote{font-size:clamp(23px,2.15vw,38px);line-height:1.26;letter-spacing:-.035em;font-weight:700}
+main #code summary em,main section em,main section small,main #contact small,main #notes article em,main #karna em,main #work em,main .journal em,#pane small{
+ font-size:clamp(12px,.92vw,15px);font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-style:normal;line-height:1.5}
+main section :is(a,button),main .finale :is(a,button),#hub button{font-weight:700;letter-spacing:-.015em}
+main .fields{font:700 clamp(28px,4vw,70px)/1.55 var(--type);letter-spacing:-.048em}
+main .builds{font-size:clamp(50px,8.8vw,156px);letter-spacing:-.055em}
+main .editions strong{letter-spacing:-.065em}
+main #focus{padding-block:clamp(50px,5vw,90px)}
+main #focus h2{width:100%;max-width:none;margin:24px 0 0;line-height:1;letter-spacing:-.065em;font-size:clamp(34px,6.25vw,112px)}
+html main #focus h2 a{display:flex!important;align-items:center;gap:clamp(12px,3.3vw,58px);width:100%;font:inherit;font-style:normal;font-weight:700;letter-spacing:inherit;line-height:1.07;background:none;text-decoration:none;border-top:1px solid #621e3338;padding:.23em 0 .28em;color:var(--ink);transition:color .25s}
+main #focus h2 b{font:700 clamp(13px,1.15vw,20px)/1 var(--type);color:var(--wine);letter-spacing:.04em}
+main #focus h2 a:after{content:"↗";margin-left:auto;font:400 .66em/1 Arial;color:var(--wine);transition:transform .25s}
+html main #focus h2 a:is(:hover,:focus-visible){color:var(--wine)}
+main #focus a:hover:after{transform:translate(6%,-6%)}
+main #focus #tunnel{opacity:.28}
+main #code details p,main #about p,main #path p,main #work p,main #questions p{color:#e7dfe1}
+main #notes article{gap:8px}
+main .sheets article h3{margin-block:8px}
+main .columns>div{min-width:0}
+#hub #pane h2,#brief h3{font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-.055em;font-weight:700}
+#pane a,#brief a{font-weight:700}
+.day main #work #description p,.day main #questions details p,.day main #path .history p,.day main #about .split p,.day main #code details p{color:var(--ink)}
+@media(max-width:850px){
+ main section h2,main #work .stage h2,main #karna h2,main #motion h2,main #about h2,main #path h2,main #notes h2,main #code h2,main #questions h2,main #platform h2,main #activity h2{font-size:clamp(32px,10vw,58px);margin:14px 0 28px;letter-spacing:-.052em}
+ main #focus h2{font-size:clamp(24px,8.1vw,56px)}
+ html main #focus h2 a{padding:17px 0;gap:3vw}
+ main #focus h2 b{font-size:11px}
+ main #work .choices{flex-wrap:wrap;gap:6px}
+ main #work .choices button{padding:9px 11px;font-size:14px}
+ main #code summary{align-items:flex-start;flex-wrap:wrap;gap:10px}
+ main #code summary em{order:3;flex-basis:100%}
+ main #questions summary{font-size:22px}
+ main #contact h2{font-size:12vw;max-width:none}
+ main #studio h2{font-size:14vw}
+ main #notes article,main #karna .notepad{padding:24px}
+ main #about dt{margin:20px 0 5px}
+ main #contact p{font-size:17px}
+ main #contact .finale{min-height:820px}
+ main section .stackline{gap:12px}
+ main #activity .row{align-items:start;flex-direction:column}
+}
+main #karna .answer{margin-top:20px}
+main #focus h2 a:after{letter-spacing:normal}
+main #contact h2{max-width:11ch}
+@media(max-width:850px){main #contact h2{max-width:100%}}
+main #focus h2 a:after{font-size:.61em}
+main #focus h2{z-index:5}
+main #work .choices,main #description{position:relative;z-index:5}
+@media(max-width:620px){
+ main #work .choices{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px}
+ main #work .choices button:nth-last-child(2){grid-area:1/3;margin:0}
+ main #work .choices button:last-child{grid-area:2/3}
+ main #work .choices button{white-space:normal}
+ main section h2 .syllable{overflow-wrap:anywhere}
+}

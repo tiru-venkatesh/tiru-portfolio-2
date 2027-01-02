@@ -1,0 +1,77 @@
+/* Motion works without scroll timeline support. */
+main .ribbon>div{animation:none!important}
+main .ribbon span{position:relative}
+html:not(.paused) main h2 .syllable{animation:none;transform-origin:50% 100%}
+#work .stage article .visual.leaving{position:absolute;inset:0;width:100%;height:100%;max-height:none;z-index:7;border-radius:0;animation:none!important;pointer-events:none}
+#work .visual.opai{background:radial-gradient(ellipse at 49% 45%,#18080f 7%,var(--velvet) 41%,var(--wine) 69%,#1d0c13 101%);color:var(--hot)}
+#work .visual.archive{background:var(--snow);color:var(--wine)}
+#work .visual .iris{position:absolute;width:108%;height:auto;overflow:visible;pointer-events:none;opacity:.93}
+#work .visual:is(.archive,.opai) strong{font-size:clamp(34px,4vw,74px);letter-spacing:-.07em;text-shadow:0 2px 16px #1a061a77}
+#work .visual.archive strong{color:var(--wine);text-shadow:none}
+#work .visual.opai strong{color:var(--snow)}
+#work .visual .iris+strong{isolation:isolate}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.paused) main .builds>div{animation:driving 24s linear infinite!important}
+ html:not(.paused) main .fields>div{animation:driving 44s linear infinite reverse!important}
+ @keyframes driving{from{translate:0 0}to{translate:-40% 0}}
+ html:not(.paused) #work .iris{animation:iris-spin 18s linear infinite}
+ html:not(.paused) #work .iris>g:first-child{animation:iris-expand 4.4s ease-in-out infinite alternate}
+ @keyframes iris-spin{to{transform:rotate(360deg)}}
+ @keyframes iris-expand{from{transform:scale(.86) rotate(-14deg)}to{transform:scale(1.13) rotate(16deg)}}
+ html:not(.paused) #work article.out-of-view .iris,html:not(.paused) #work article.out-of-view .iris g{animation-play-state:paused!important}
+ html:not(.paused) #work .burger{animation:float-burger 3s ease-in-out infinite alternate}
+ @keyframes float-burger{from{translate:0 -4%;rotate:-3deg}to{translate:0 3%;rotate:4deg}}
+ html:not(.paused) .editions a:hover strong{translate:3% 0}
+ .editions a strong{transition:translate .4s}
+ html:not(.paused) main #activity .tally{animation:none}
+ html:not(.paused) #activity .tally i{position:relative;inset:auto;display:block;width:auto;height:auto;animation:none;box-shadow:none}
+}
+@media(max-width:650px){#work .visual:is(.archive,.opai) strong{font-size:9vw}}
+#activity .yearGrid{background:#0d1117;color:#f0f6fc;margin:0 0 28px;padding:clamp(16px,3.2vw,55px);border-radius:18px;border:1px solid #30363d}
+#activity figcaption{font-weight:700;font-size:clamp(17px,1.65vw,28px);letter-spacing:-.025em}
+#activity .tally{display:block;margin:24px 0 18px}
+.halfYear{display:grid;grid-template-columns:3em repeat(var(--weeks),minmax(0,1fr));gap:clamp(2px,.29vw,6px);align-items:center;font-size:clamp(10px,1vw,16px);line-height:1}
+.halfYear+.halfYear{margin-top:22px}
+.halfYear span:nth-child(-n+6),.halfYear span[style*="span 3"]{padding-bottom:6px}
+.halfYear div,.scaleKey b{aspect-ratio:1;border-radius:20%;background:#161b22}
+.halfYear .tone1,.scaleKey b:nth-child(2){background:#033a16}
+.halfYear .tone2,.scaleKey b:nth-child(3){background:#196c2e}
+.halfYear .tone3,.scaleKey b:nth-child(4){background:#2ea043}
+.halfYear .tone4,.scaleKey b:nth-child(5){background:#56d364}
+.scaleKey{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:13px;color:#b6c2ce}
+.scaleKey b{width:14px}
+#activity .row{display:inline-flex}
+#activity #feed{margin-top:14px}
+@media(max-width:420px){.halfYear{font-size:9px;gap:1.5px}}
+main #activity h2{font-weight:700}
+#activity .pill{text-decoration:none}
+#activity #feed{display:inline-block;vertical-align:middle;margin:0 0 0 10px}
+#activity .row{vertical-align:middle}
+#activity #feed p:empty{display:none}
+#activity #feed:has(p:not(:empty)){display:block;margin:16px 0 0}
+#activity #feed p:not(:empty){margin-top:16px;overflow-wrap:anywhere}
+@media(max-width:710px){#activity #feed{display:block;margin:14px 0 0}}
+/* Keep both the artwork and the animated reveal inside the contact ring. */
+#contact .finale .finalOrbit{
+ position:absolute;isolation:isolate;z-index:0;overflow:hidden;clip-path:circle(50%);border-radius:50%;aspect-ratio:1;
+ width:min(47%,69svh);height:auto;right:1%;top:50%;translate:0 -50%;opacity:1;
+ border:2px solid var(--hot);background:radial-gradient(circle at 49% 43%,var(--wine),var(--velvet) 78%)
+}
+#contact .finalOrbit:before,#contact .finalOrbit:after{z-index:-1}
+#contact .finalOrbit img.finalPortrait{
+ position:absolute;inset:5% auto auto 8%;translate:none;width:84%;height:auto;max-width:none;
+ mask-image:none;object-fit:contain;aspect-ratio:1122/1402;z-index:1;border-radius:0
+}
+#contact .finale>.row{max-width:50%;justify-content:flex-start}
+main #activity h2{font-size:clamp(32px,4.3vw,74px);letter-spacing:-.05em;line-height:1.1}
+#activity .tally{margin:0 0 18px}
+#activity .halfYear div,#activity .scaleKey b{border-radius:19%;background:#151b21}
+#activity .halfYear .tone1,#activity .scaleKey b:nth-child(2){background:#043a15}
+#activity .halfYear .tone2,#activity .scaleKey b:nth-child(3){background:#196b2d}
+#activity .halfYear .tone3,#activity .scaleKey b:nth-child(4){background:#2f9f42}
+#activity .halfYear .tone4,#activity .scaleKey b:nth-child(5){background:#57d166}
+@media(max-width:850px){
+ main #contact .finale{min-height:0;padding:36px 0;justify-content:flex-start}
+ #contact .finale .finalOrbit{position:relative;inset:auto;translate:none;flex:none;width:min(92%,400px);margin:0 auto 42px}
+ #contact .finale>.row{max-width:100%}
+}

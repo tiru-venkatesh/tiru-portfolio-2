@@ -1,4 +1,4 @@
-const work=document.querySelector('#work'),stage=document.createElement('div'),paper=document.querySelector('.paper h2');
+const work=document.querySelector('#work'),stage=document.createElement('div');
 let index=0,auto=null;
 stage.className='stage';stage.append(...work.children);work.append(stage);
 const artBoard=stage.querySelector('article');
@@ -10,30 +10,14 @@ function decorate(){
 }
 function show(i){
  if(i===index)return;
+ const old=artBoard.querySelector('.visual'),dir=i>index?1:-1;
+ const leaving=running&&!reduce.matches&&old?old.cloneNode(true):null;
  index=i;selectProject(i);decorate();
- if(running&&!reduce.matches)artBoard.animate([{opacity:.35,transform:'perspective(900px) rotateX(-8deg) translateY(24px)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.18,.79,.23,1)'})
-}
-const pinned=()=>!reduce.matches&&innerWidth>850&&innerHeight>700&&stage.offsetHeight<=innerHeight+1;
-function fit(){work.classList.remove('pin');if(pinned()){work.classList.add("pin");if(stage.offsetHeight>innerHeight+1)work.classList.remove("pin")}}
-buttons.forEach((b,i)=>b.onclick=()=>{
- show(i);
- if(work.classList.contains('pin')){
- auto=i;window.scrollTo({top:scrollY+work.getBoundingClientRect().top+innerHeight*(i+.5)*.72,behavior:'instant'});requestAnimationFrame(()=>auto=null)
+ const fresh=artBoard.querySelector('.visual');
+ if(leaving&&fresh){
+  leaving.querySelectorAll('.leaving').forEach(el=>el.remove());leaving.classList.add('leaving');fresh.append(leaving);
+  const slide=leaving.animate([{transform:'translateX(0)'},{transform:'translateX('+(-dir*104)+'%)'}],{duration:620,easing:'cubic-bezier(.65,0,.19,1)',fill:'both'});
+  slide.onfinish=slide.oncancel=()=>leaving.remove()
  }
-});
-const historyBlock=document.querySelector('.history'),studio=document.querySelector('.orange h2'),notes=document.querySelectorAll('.sheets article');
-function sync(){
- if(reduce.matches)return;
- let H=innerHeight;
- let pr=paper.getBoundingClientRect(),read=clamp((H*.96-pr.top)/(H*.4+pr.height*.45));
- paper.style.setProperty('--read',read*125+'%');
- if(work.classList.contains('pin')&&auto===null){
- let t=clamp(-work.getBoundingClientRect().top/(work.offsetHeight-H));show(Math.min(3,Math.floor(t*4)));
- stage.style.setProperty('--track',t*100+'%')
- }
- notes.forEach((n,i)=>{let a=clamp((n.getBoundingClientRect().top-H*.38)/(H*.65));n.style.rotate=(i-1)*a*11+'deg'});
- historyBlock.style.setProperty('--lineProgress',clamp((H*.62-historyBlock.getBoundingClientRect().top)/historyBlock.offsetHeight)*100+'%');
- studio.style.transform='translateX('+clamp((studio.parentElement.getBoundingClientRect().top-H*.36)/H)*40+'%)';
 }
-fit();sync();window.addEventListener('resize',()=>{fit();sync()});window.addEventListener('scroll',sync,{passive:true});
-reduce.addEventListener('change',()=>location.reload());
+buttons.forEach((b,i)=>b.onclick=()=>show(i));

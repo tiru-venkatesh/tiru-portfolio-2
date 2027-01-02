@@ -52,3 +52,22 @@ html{--h:9;--hot:hsl(var(--h) 95% 70%);--ink:#1c1a17;--snow:#fff6e7;background:#
 html.paused *{animation-play-state:paused!important}
 }
 @media(max-width:760px) and (orientation:portrait){.shot .camera .portrait{bottom:26%;width:min(96vw,46svh)}.shot .hot,.shot #tour{white-space:nowrap;top:46%}}
+@media(prefers-reduced-motion:no-preference){
+ .scene{height:195svh}
+ .shot .camera{transform-origin:50% 38%;transform:scale(calc(1 + var(--z)*.36))}
+ .shot .camera h1{scale:calc(1 + var(--z)*.28);translate:0 calc(var(--z)*-18%);opacity:calc(1 - var(--z)*.85)}
+ .shot .camera canvas{opacity:calc(1 - var(--exit))}
+ .shot .wipe,#focus{--edge:calc(114% - var(--reveal,0)*128%);clip-path:polygon(0 var(--edge),100% calc(var(--edge) - 14%),100% 100%,0 100%)}
+ .shot .wipe{display:block;background:var(--red);--edge:calc(114% - var(--reveal,0)*128% - 4% * var(--reveal,0));inset:0}
+ #focus h2,#focus small{transform:translateY(calc((1 - var(--reveal,0))*15svh));transition:none}
+ #focus:focus-within{clip-path:none}
+ #focus:focus-within h2,#focus:focus-within small{transform:none}
+ @media(max-width:760px),(max-aspect-ratio:91/100){
+ .shot .camera{transform-origin:50% 32%;transform:scale(calc(1 + var(--z)*.24))}
+ .shot .camera .portrait{translate:0 calc(var(--z)*16svh);mask-image:linear-gradient(black 91%,transparent 100%)}
+ }
+}
+.out-of-view *,.out-of-view *::before,.out-of-view *::after{animation-play-state:paused!important}
+.shot .camera{transform-style:flat}
+.shot .camera h1{transform:translate3d(var(--bx,0px),var(--by,0px),0)}
+#work .visual.opai{background:linear-gradient(130deg,var(--ink),hsl(var(--h) 80% 39%))}

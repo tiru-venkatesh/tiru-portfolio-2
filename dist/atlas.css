@@ -1,0 +1,82 @@
+.shot nav button,#keys{font-size:inherit;padding:0;border:0;background:none;color:inherit}
+.shot nav{gap:clamp(14px,2vw,32px)}
+.shot header #keys{font:12px monospace;border:1px solid #fff6;border-radius:8px;padding:8px 12px;margin-left:auto;margin-right:18px}
+.shot header .logo{margin-right:7vw}
+.shot nav button:hover{color:var(--hot)}
+#dock{position:fixed;bottom:18px;left:50%;transform:translate(-50%,170%);display:flex;padding:5px;background:#221b20f5;color:#fff7e9;border:1px solid #ffffff42;border-radius:50px;z-index:65;transition:transform .38s;white-space:nowrap;box-shadow:0 8px 25px #0003;visibility:hidden}
+#dock.up{transform:translate(-50%,0);visibility:visible}
+#dock button,.hubTop button,.prompts button{font-size:14px;padding:10px 14px;border-color:transparent}
+#dock button:first-child,.hubTop button[aria-pressed=true],#pane .paperLink{background:var(--snow);color:var(--velvet)}
+#hub{width:min(94vw,590px);max-height:86svh;border:1px solid #ffffff40;background:linear-gradient(145deg,var(--velvet),#221920 78%);color:var(--snow);padding:0;border-radius:23px;box-shadow:0 22px 80px #0006}
+#hub::backdrop{background:#0f090dc9}
+.hubTop,.prompts,#pane form{display:flex;align-items:center;gap:5px}
+.hubTop{padding:14px;border-bottom:1px solid #fff3}
+.hubTop b{margin:0 auto 0 6px;font:bold 23px Arial;letter-spacing:-2px}
+#exitHub{font:23px/1 Arial;margin-left:auto}
+#pane{padding:clamp(17px,4vw,32px);line-height:1.5}
+#pane h2{font:clamp(34px,5vw,58px)/1.1 Georgia;letter-spacing:-.05em;margin:10px 0 20px}
+#pane p,#feed p{font:17px/1.55 Arial;letter-spacing:0}
+#pane input{width:100%;min-width:0;padding:14px;border:1px solid #fff5;border-radius:10px;background:#160e1580;font:16px Arial;color:white}
+#pane form button{white-space:nowrap}
+#pane .prompts{margin:16px 0;flex-wrap:wrap}
+#pane .prompts button{border-color:#fff5}
+#pane a{color:var(--hot)}
+#pane .paperLink{display:inline-block;border-radius:35px;margin:12px 10px 0 0;padding:11px 16px}
+.proofs{max-height:35svh;overflow:auto}
+.proofs a:not([hidden]),#reply a,#feed p a{display:block;border-top:1px solid #fff3;padding:11px 0}
+#feed{margin-top:28px}
+#feed button{color:var(--wine);border-color:currentColor}
+#feed p a{color:var(--wine);border-color:#3213;overflow-wrap:anywhere}
+#work .choices{flex-wrap:nowrap;overflow-x:auto;padding:5px 0;white-space:nowrap}
+#work .choices button:nth-last-child(2){margin-left:auto}
+#work article{touch-action:pan-y}
+#contact .rail{margin-bottom:80px}
+.day{background:#f6eadb;color:#321623;--line:#d0b9ad}
+.day .shot{background:radial-gradient(ellipse at 50% 58%,#f5b792,#fbe4c7 65%,#fff5e5);--red:var(--wine)}
+.day .shot :is(header,.caption,.story p,.logo,.control button,.bio small,.down),.day .shot nav button{color:var(--velvet);border-color:#50182f66}
+.day .shot .caption{background:transparent}
+.day .shot :is(.hot,.pill,#tour span),.day .shot #lite[aria-pressed=true]{background:var(--wine);color:var(--snow)}
+.day .premiere,.day #motion,.day .rust,.day #studio,.day .violet{color:var(--snow)}
+.day .currents{color:var(--wine)}
+.day main>section:not(.bleed) :is(h2,h3,p,em,small,dd,dt,summary,a,.guide),.day .finale :is(p,h2,small),.day main>section:not(.bleed)>.split p{color:var(--velvet)}
+.day #work .visual,.day #work .visual strong,.day #contact .hot{color:var(--snow)}
+.day #contact .hot{background:var(--wine)}
+.day .finalOrbit{opacity:.27}
+.day :is(#activity,#focus){background:#fffbf5}
+#shards{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#tunnel{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#tunnel i{position:absolute;inset:3%;border:1.5px solid var(--wine);border-radius:24%;opacity:.13}
+#focus{isolation:isolate}
+.shot .camera svg.faceMotion{position:absolute;pointer-events:none;overflow:visible;aspect-ratio:1122/1402}
+.faceMotion .lid{transform-origin:center;transform-box:fill-box;transform:scaleY(0)}
+@media(prefers-reduced-motion:no-preference){
+ .shot:not(.resting) .faceMotion .lid{animation:blink 6s infinite}
+ @keyframes blink{0%,61%,65%,100%{transform:scaleY(0)}63%{transform:scaleY(1)}}
+ .shot:not(.resting) .strand{transform-origin:bottom;transform-box:fill-box;animation:air 3s ease-in-out infinite alternate}
+ @keyframes air{to{transform:rotate(7deg)}}
+ .shot:not(.resting) .fold{animation:fold 5s infinite}
+ @keyframes fold{50%{translate:0 -5px;opacity:.12}}
+ @supports(animation-timeline:view()){
+ html:not(.paused) #focus h2 a{display:inline-block;animation:rejoin linear both;animation-timeline:view();animation-range:cover 0% cover 41%}
+ @keyframes rejoin{from{translate:0 .5em;opacity:.47}to{translate:none;opacity:1}}
+ }
+}
+@media(max-width:980px){.shot header .logo{margin-right:2vw}.shot nav{gap:12px;font-size:14px}}
+@media(max-width:850px){.shot header nav{display:none}.day .shot .caption{background:#f9dfca}.hubTop button,.prompts button,#dock button{font-size:12px;padding:9px}.hubTop{padding:8px}.hubTop b{font-size:17px}#keys{margin-right:8px!important}#work .choices{scroll-snap-type:x proximity}#work .choices button{scroll-snap-align:center}#dock{bottom:max(9px,env(safe-area-inset-bottom))}}
+.shot .initial path{transform-box:fill-box;transform-origin:center;transition:transform .36s ease-out}
+.shot:has(.premiere) .faceMotion,.paused .faceMotion,.paused #tunnel{display:none}
+@media(prefers-reduced-motion:no-preference){.shot:not(.resting) .camera .faceMotion{transform-origin:50% 85%;animation:breathe 5s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){.faceMotion,#tunnel{display:none}}
+.day .rail,.day .rail a,.day .shot .control .zone,.day .shot #tour,.day .shot .bio h2{color:var(--velvet)}
+.day .shot #keys{border-color:var(--wine)}
+.day #notes .sheets article:nth-child(2) :is(h3,p,em){color:var(--snow)}
+.day main #platform .sample :is(p,em){color:var(--velvet)}
+.day .shot .logo span,.day .shot .bio h2 span{color:var(--wine)}
+.day #code details .split p,.day #about .split p{color:var(--velvet)}
+.day #work .visual.archive strong,.day #work .visual.stack strong{color:var(--wine)}
+html:not(.paused) .shot h1 .initial:last-child{--lift:12%}
+#focus .jump{position:relative}
+#tunnel{z-index:0}
+#focus>small,#focus>h2{position:relative}
+.ribbon span{transition:transform .28s ease-out}
+@media(max-width:760px){#focus h2 a{max-width:100%;overflow-wrap:anywhere}.shot header #keys{font-size:11px}.shot header .pill{white-space:nowrap}}

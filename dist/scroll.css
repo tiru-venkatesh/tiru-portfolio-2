@@ -1,0 +1,50 @@
+.ribbon{display:flex;align-items:center;overflow:hidden;padding:0;white-space:nowrap;user-select:none}
+.ribbon>div{display:flex;align-items:center;width:max-content}
+.ribbon span{padding-right:.38em}
+.builds{background:var(--wine);color:var(--snow);font:900 clamp(62px,10.8vw,194px)/1.15 Arial;letter-spacing:-.075em}
+.builds b{color:transparent;-webkit-text-stroke:1.6px var(--snow)}
+.fields{font:italic clamp(32px,5vw,98px)/1.55 Georgia,serif;letter-spacing:-.045em;background:var(--snow);color:var(--wine)}
+.fields b{font-weight:400;color:var(--ink);padding:0 .25em}
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()) and (animation-range:entry 0% cover 30%){
+  .shot{view-timeline-name:--hero}
+  .ribbon{view-timeline-name:--band}
+  .history>div{view-timeline-name:--chapter}
+  .sheets{view-timeline-name:--deck}
+  html:not(.paused) .shot h1 .initial{transform-box:fill-box;transform-origin:center;animation:lift-type linear both;animation-timeline:--hero;animation-range:exit 0% exit 65%}
+  @keyframes lift-type{to{transform:translateY(var(--lift)) rotate(var(--turn))}}
+  html:not(.paused) .shot .currents{animation:wave-rise linear both;animation-timeline:--hero;animation-range:exit 0% exit 90%}
+  @keyframes wave-rise{to{translate:0 -21%;scale:1.09}}
+  html:not(.paused) .ribbon>div{animation:sweep linear both;animation-timeline:--band;animation-range:cover 0% cover 100%}
+  html:not(.paused) .fields>div{animation-direction:reverse}
+  @keyframes sweep{from{transform:translateX(-2%)}to{transform:translateX(-30%)}}
+  html:not(.paused) #work .stage .visual{animation:project-in linear both;animation-timeline:view();animation-range:cover 0% cover 33%;transform-origin:bottom center}
+  @keyframes project-in{from{transform:perspective(1200px) rotateX(14deg) scale(.88)}to{transform:perspective(1200px) rotateX(0) scale(1)}}
+  html:not(.paused) :is(#description,#karna>div:first-child,.duo>div:first-child,#about .split>div:first-child){
+   animation:copy-slide linear both;animation-timeline:view();animation-range:cover 0% cover 27%}
+  #description{--from:5%}
+  @keyframes copy-slide{from{translate:var(--from,-5%) 18px;opacity:.72}to{translate:0 0;opacity:1}}
+  html:not(.paused) :is(.notepad,.proof,.ticket){animation:panel-slide linear both;animation-timeline:view();animation-range:cover 0% cover 34%}
+  @keyframes panel-slide{from{transform:translateX(6%) scale(.93)}to{transform:none}}
+  html:not(.paused) :is(#code,#questions) details{animation:answer-in linear both;animation-timeline:view();animation-range:cover 0% cover 22%}
+  @keyframes answer-in{from{translate:0 24px;opacity:.7}to{translate:0 0;opacity:1}}
+  html:not(.paused) .history>div:before{animation:dot-beat linear both;animation-timeline:--chapter;animation-range:cover 12% cover 58%}
+  @keyframes dot-beat{0%{scale:.65}65%{scale:1.65}100%{scale:1}}
+  html:not(.paused) .history h3{animation:date-in linear both;animation-timeline:--chapter;animation-range:cover 2% cover 35%}
+  @keyframes date-in{from{translate:6% 0}to{translate:0 0}}
+  html:not(.paused) #motion #signal{animation:stretch linear both;animation-timeline:view();animation-range:cover 0% cover 36%}
+  @keyframes stretch{from{transform:scaleY(.48)}to{transform:scaleY(1)}}
+  html:not(.paused) .finale .finalPortrait{animation:portrait-glide linear both;animation-timeline:--outro;animation-range:cover 0% cover 44%}
+  @keyframes portrait-glide{from{transform:translateY(11%) scale(.94)}to{transform:none}}
+  html:not(.paused) body:before{content:'';position:fixed;inset:0 0 auto;pointer-events:none;background:linear-gradient(90deg,var(--hot),var(--wine),var(--hot));height:3px;z-index:99;transform-origin:left;animation:read-progress linear both;animation-timeline:scroll(root)}
+  @keyframes read-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @media(min-width:851px){
+   #notes article:first-child{--slide:17%;--angle:-6deg}
+   #notes article:nth-child(2){--slide:0%;--angle:0deg}
+   #notes article:last-child{--slide:-17%;--angle:6deg}
+   html:not(.paused) #notes .sheets article{animation:fan linear both;animation-timeline:--deck;animation-range:cover 0% cover 39%;transition:box-shadow .25s,translate .25s}
+   @keyframes fan{from{transform:translate(var(--slide),34px) rotate(var(--angle)) scale(.91)}to{transform:none}}
+  }
+ }
+}
+@media(max-width:850px){.builds b{-webkit-text-stroke-width:1px}}

@@ -1,0 +1,51 @@
+.shot .camera .fx{pointer-events:none;aspect-ratio:1122/1402;background:none;overflow:visible}
+.shot .camera .fx svg{width:100%;height:100%;overflow:visible;display:block}
+.shot .camera .fx:is(.shadowInk,.afterInk,.burn){
+ mask:url(character.png) center/100% 100% no-repeat;
+}
+.shot .camera .shadowInk,.shot .camera .afterInk{
+ background:var(--hot);opacity:calc(.32 * var(--flare,0));clip-path:polygon(0 calc(var(--cut,-34%) + 29%),100% var(--cut,-34%),100% calc(var(--cut,-34%) + 6%),0 calc(var(--cut,-34%) + 35%));
+ translate:calc(var(--exitP,0) * -10%) -2%
+}
+.shot .camera .afterInk{background:var(--snow);translate:calc(var(--exitP,0) * 9%) 0;opacity:calc(.18 * var(--flare,0))}
+.shot .camera .fx.burn{overflow:hidden;z-index:2}
+.flashBand{position:absolute;inset:0;translate:0 var(--cut,-34%);opacity:var(--flare,0)}
+.flashBand:before{content:"";position:absolute;width:150%;height:17%;left:-25%;top:6%;transform:rotate(-20deg);background:linear-gradient(transparent,#ff47285c 43%,#fffde8 49%,#fff5bf 51%,#ff542494 55%,transparent)}
+.shot .camera .fx.track{opacity:calc(1 - var(--exitP,0)*2.45);rotate:calc(var(--exitP,0)*-24deg);scale:calc(1 + var(--exitP,0)*.4)}
+.shot .camera .fore{z-index:1}
+.shot .camera .fore svg{filter:drop-shadow(0 1px 3px #ff4500aa)}
+.shot .camera .traveller{stroke-dasharray:13 87}
+.shot .camera .speedInk{stroke-dasharray:150 170}
+.shot:has(.premiere) .track{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .shot:not(.resting) .track svg{animation:drift-ring 4.2s ease-in-out infinite alternate}
+ .shot:not(.resting) .traveller{animation:round-trip 2.6s linear infinite}
+ .shot:not(.resting) .rear .traveller{animation-direction:reverse}
+ .shot:not(.resting) .speedInk{animation:jet 3s linear infinite}
+ .shot:not(:has(.premiere)) .track svg path:first-of-type{animation:write-ring 1.05s ease-out both}
+ @keyframes drift-ring{from{transform:rotate(-4deg) translateY(-1%)}to{transform:rotate(3deg) translateY(1%)}}
+ @keyframes round-trip{to{stroke-dashoffset:-100}}
+ @keyframes jet{to{stroke-dashoffset:-640}}
+ @keyframes write-ring{from{stroke-dasharray:0 2400}to{stroke-dasharray:2400 2400}}
+}
+@media(max-width:760px){.shot .camera .track svg{width:94%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.paused) main .ribbon:not(.performing)>div{animation-play-state:paused!important}
+ main #notes article,main .editions a,main #work article>.visual{transition:scale .32s ease-out,rotate .32s ease-out,box-shadow .28s,translate .28s}
+ .proof,.ticket,.sample{position:relative;overflow:hidden}
+ .performing.ticket:after,.performing .sample:after{
+  content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(114deg,transparent 30%,#ffba9929,transparent 65%);animation:panel-light 5s ease-in-out infinite
+ }
+ @keyframes panel-light{0%{transform:translateX(-120%)}42%,100%{transform:translateX(120%)}}
+ .performing.history>div:before{box-shadow:0 0 0 5px #ffa27924}
+ .performing.history>div:has(details[open]):before{outline:1px solid var(--hot);animation:pingLine 2s infinite ease-out!important}
+ @keyframes pingLine{from{outline-offset:0;outline-color:var(--hot)}to{outline-offset:14px;outline-color:transparent}}
+ .performing .finalOrbit:before{animation:rotateHalo 44s linear infinite}
+ @keyframes rotateHalo{to{rotate:360deg}}
+ .performing.editions a:before,.editions a.performing:before{animation:patternLift 7s alternate ease-in-out infinite}
+ @keyframes patternLift{to{transform:skew(-18deg) translateX(-10%) rotate(18deg)}}
+ html:not(.paused) main .choices button[aria-pressed=true],html:not(.paused) main .modes button[aria-pressed=true]{animation:selectTab .48s ease-out}
+ @keyframes selectTab{0%{scale:.91}50%{scale:1.05}100%{scale:1}}
+}
+.paused .fx.track,.paused .fx.burn,.paused .shadowInk,.paused .afterInk{display:none}
+@media(prefers-reduced-motion:reduce){.fx.track,.fx.burn,.shadowInk,.afterInk{display:none}}
